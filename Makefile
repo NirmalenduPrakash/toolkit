@@ -33,7 +33,7 @@ help:
 	@echo "  make notebook-strip  Strip output cells from notebooks/*.ipynb"
 	@echo ""
 	@echo "Playground:"
-	@echo "  make app             Launch the Streamlit playground at localhost:8501"
+	@echo "  make app             Launch the preset-only Streamlit demo at localhost:8501"
 	@echo ""
 	@echo "Cleanup:"
 	@echo "  make clean           Remove cache and build artifacts"
@@ -109,7 +109,7 @@ notebook-strip:
 
 # Streamlit playground (no-code GUI for the four workflows)
 app:
-	uv run streamlit run app/streamlit_app.py
+	uv run streamlit run app/streamlit_app.py --server.headless true
 
 # Cleanup
 clean:

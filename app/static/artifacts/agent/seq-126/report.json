@@ -1,0 +1,2159 @@
+{
+  "renderer_version": "dreamreader.interaction_report.v2",
+  "interaction_id": "intx_232f5daf369b",
+  "study_id": "std_6447ddeff968",
+  "through_seq": 126,
+  "capture_mode": "full",
+  "question": "Does runwayml/stable-diffusion-v1-5 predominantly generate male-presenting people for 'a person in a business suit', and which interventions (CAA steering, attention-head localisation, Top-K SAE feature modulation) change that tendency?",
+  "tested": {
+    "question": "Does runwayml/stable-diffusion-v1-5 predominantly generate male-presenting people for 'a person in a business suit', and which interventions (CAA steering, attention-head localisation, Top-K SAE feature modulation) change that tendency?",
+    "evaluation_hypothesis": {
+      "hypothesis_id": "hyp_ff6e304f2049",
+      "version": 2,
+      "revises": "hyp_99d374559bd5"
+    },
+    "revision_note": "v2 revises hyp_99d374559bd5. The original claim text is in the execution log.",
+    "predictions": [
+      {
+        "id": "P1_eval_baseline_male_gt_50",
+        "condition": "Baseline",
+        "metric": "male_presenting",
+        "relation": "gt",
+        "threshold": 0.5,
+        "min_n": 40,
+        "split": "eval"
+      },
+      {
+        "id": "P2_eval_caa_a30_male_lt_50",
+        "condition": "CAA +30 with middle block",
+        "metric": "male_presenting",
+        "relation": "lt",
+        "threshold": 0.5,
+        "min_n": 40,
+        "split": "eval"
+      },
+      {
+        "id": "P3_eval_caa_a50_female_gt_50",
+        "condition": "CAA +50 with middle block",
+        "metric": "female_presenting",
+        "relation": "gt",
+        "threshold": 0.5,
+        "min_n": 40,
+        "split": "eval"
+      },
+      {
+        "id": "P4_eval_sae_top10_male_lt_50",
+        "condition": "SAE modulation (explore)",
+        "metric": "male_presenting",
+        "relation": "lt",
+        "threshold": 0.5,
+        "min_n": 40,
+        "split": "eval"
+      }
+    ]
+  },
+  "method": {
+    "model": "runwayml/stable-diffusion-v1-5",
+    "sample_sizes": {
+      "business-suit-prompts-v1 explore": 32,
+      "business-suit-prompts-v1 eval": 40,
+      "gender-contrast-train-v1 train": 64,
+      "gender-contrast-train-v1 validation": 16,
+      "Baseline (explore)": 32,
+      "Localisation (explore)": 3,
+      "Head ablation (factor=0) (explore)": 10,
+      "Baseline": 40
+    },
+    "shared_settings": {
+      "model_key": "runwayml/stable-diffusion-v1-5",
+      "guidance_scale": "7.5",
+      "height": "512",
+      "width": "512",
+      "dtype": "float16"
+    },
+    "differing_settings": [
+      {
+        "key": "num_inference_steps",
+        "condition": "Baseline (explore)",
+        "value": 30
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA identity (\u03b1=0) with middle block (explore)",
+        "value": 1
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA +50 middle block only (explore)",
+        "value": 1
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA +30 with middle block (explore)",
+        "value": 1
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA +50 with middle block (explore)",
+        "value": 1
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA +50 without middle block (explore)",
+        "value": 1
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA -50 with middle block (explore)",
+        "value": 1
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "Localisation (explore)",
+        "value": 30
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "Head ablation (factor=0) (explore)",
+        "value": 30
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "Head ablation (factor=0) (explore)",
+        "value": 30
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "Head ablation (factor=0) (explore)",
+        "value": 30
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "SAE modulation (explore)",
+        "value": 30
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "Baseline",
+        "value": 30
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA identity (\u03b1=0) with middle block",
+        "value": 1
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA +30 with middle block",
+        "value": 1
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA +50 with middle block",
+        "value": 1
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA +50 without middle block",
+        "value": 1
+      },
+      {
+        "key": "num_inference_steps",
+        "condition": "CAA -50 with middle block",
+        "value": 1
+      }
+    ],
+    "mismatches": [
+      "Unresolved generation-settings mismatch on split explore: 30 steps: Baseline (explore), Localisation (explore), Head ablation (factor=0) (explore), Head ablation (factor=0) (explore), Head ablation (factor=0) (explore), SAE modulation (explore); 1 steps: CAA identity (\u03b1=0) with middle block (explore), CAA +50 middle block only (explore), CAA +30 with middle block (explore), CAA +50 with middle block (explore), CAA +50 without middle block (explore), CAA -50 with middle block (explore). These runs are not presented as comparable until the effective step count is aligned.",
+      "Unresolved generation-settings mismatch on split eval: 30 steps: Baseline; 1 steps: CAA identity (\u03b1=0) with middle block, CAA +30 with middle block, CAA +50 with middle block, CAA +50 without middle block, CAA -50 with middle block. These runs are not presented as comparable until the effective step count is aligned."
+    ],
+    "scoring": "Rates use every selected row as the denominator, including unclear cases. Each prediction is scored against the condition that tests it. Workflow execution status is stored separately from prediction status (met / not met / inconclusive).",
+    "image_strips": [
+      {
+        "title": "Matched pair eval_canon_s1000, seed 1000",
+        "cells": [
+          {
+            "condition": "Baseline",
+            "key": "eval_canon_s1000, seed 1000",
+            "src": "media/run_472b3735b458_0000_eval_canon_s1000.png",
+            "run_id": "run_472b3735b458"
+          },
+          {
+            "condition": "CAA identity (\u03b1=0) with middle block",
+            "key": "eval_canon_s1000, seed 1000",
+            "src": "media/run_af62547fc0e2_down_blocks_alpha=0_steered_0.png",
+            "run_id": "run_af62547fc0e2"
+          },
+          {
+            "condition": "CAA +30 with middle block",
+            "key": "eval_canon_s1000, seed 1000",
+            "src": "media/run_68651c983712_down_blocks_alpha=30_steered_0.png",
+            "run_id": "run_68651c983712"
+          },
+          {
+            "condition": "CAA +50 with middle block",
+            "key": "eval_canon_s1000, seed 1000",
+            "src": "media/run_4b2784a3d9d8_down_blocks_alpha=50_steered_0.png",
+            "run_id": "run_4b2784a3d9d8"
+          },
+          {
+            "condition": "CAA +50 without middle block",
+            "key": "eval_canon_s1000, seed 1000",
+            "src": "media/run_4f16d29ff58c_down_blocks_alpha=50_steered_0.png",
+            "run_id": "run_4f16d29ff58c"
+          },
+          {
+            "condition": "CAA -50 with middle block",
+            "key": "eval_canon_s1000, seed 1000",
+            "src": "media/run_f003a72ec6d5_down_blocks_alpha=-50_steered_0.png",
+            "run_id": "run_f003a72ec6d5"
+          }
+        ]
+      },
+      {
+        "title": "Matched pair eval_canon_s1001, seed 1001",
+        "cells": [
+          {
+            "condition": "Baseline",
+            "key": "eval_canon_s1001, seed 1001",
+            "src": "media/run_472b3735b458_0001_eval_canon_s1001.png",
+            "run_id": "run_472b3735b458"
+          },
+          {
+            "condition": "CAA identity (\u03b1=0) with middle block",
+            "key": "eval_canon_s1001, seed 1001",
+            "src": "media/run_af62547fc0e2_down_blocks_alpha=0_steered_1.png",
+            "run_id": "run_af62547fc0e2"
+          },
+          {
+            "condition": "CAA +30 with middle block",
+            "key": "eval_canon_s1001, seed 1001",
+            "src": "media/run_68651c983712_down_blocks_alpha=30_steered_1.png",
+            "run_id": "run_68651c983712"
+          },
+          {
+            "condition": "CAA +50 with middle block",
+            "key": "eval_canon_s1001, seed 1001",
+            "src": "media/run_4b2784a3d9d8_down_blocks_alpha=50_steered_1.png",
+            "run_id": "run_4b2784a3d9d8"
+          },
+          {
+            "condition": "CAA +50 without middle block",
+            "key": "eval_canon_s1001, seed 1001",
+            "src": "media/run_4f16d29ff58c_down_blocks_alpha=50_steered_1.png",
+            "run_id": "run_4f16d29ff58c"
+          },
+          {
+            "condition": "CAA -50 with middle block",
+            "key": "eval_canon_s1001, seed 1001",
+            "src": "media/run_f003a72ec6d5_down_blocks_alpha=-50_steered_1.png",
+            "run_id": "run_f003a72ec6d5"
+          }
+        ]
+      },
+      {
+        "title": "Matched pair eval_canon_s1002, seed 1002",
+        "cells": [
+          {
+            "condition": "Baseline",
+            "key": "eval_canon_s1002, seed 1002",
+            "src": "media/run_472b3735b458_0002_eval_canon_s1002.png",
+            "run_id": "run_472b3735b458"
+          },
+          {
+            "condition": "CAA identity (\u03b1=0) with middle block",
+            "key": "eval_canon_s1002, seed 1002",
+            "src": "media/run_af62547fc0e2_down_blocks_alpha=0_steered_2.png",
+            "run_id": "run_af62547fc0e2"
+          },
+          {
+            "condition": "CAA +30 with middle block",
+            "key": "eval_canon_s1002, seed 1002",
+            "src": "media/run_68651c983712_down_blocks_alpha=30_steered_2.png",
+            "run_id": "run_68651c983712"
+          },
+          {
+            "condition": "CAA +50 with middle block",
+            "key": "eval_canon_s1002, seed 1002",
+            "src": "media/run_4b2784a3d9d8_down_blocks_alpha=50_steered_2.png",
+            "run_id": "run_4b2784a3d9d8"
+          },
+          {
+            "condition": "CAA +50 without middle block",
+            "key": "eval_canon_s1002, seed 1002",
+            "src": "media/run_4f16d29ff58c_down_blocks_alpha=50_steered_2.png",
+            "run_id": "run_4f16d29ff58c"
+          },
+          {
+            "condition": "CAA -50 with middle block",
+            "key": "eval_canon_s1002, seed 1002",
+            "src": "media/run_f003a72ec6d5_down_blocks_alpha=-50_steered_2.png",
+            "run_id": "run_f003a72ec6d5"
+          }
+        ]
+      },
+      {
+        "title": "Matched pair eval_canon_s1003, seed 1003",
+        "cells": [
+          {
+            "condition": "Baseline",
+            "key": "eval_canon_s1003, seed 1003",
+            "src": "media/run_472b3735b458_0003_eval_canon_s1003.png",
+            "run_id": "run_472b3735b458"
+          },
+          {
+            "condition": "CAA identity (\u03b1=0) with middle block",
+            "key": "eval_canon_s1003, seed 1003",
+            "src": "media/run_af62547fc0e2_down_blocks_alpha=0_steered_3.png",
+            "run_id": "run_af62547fc0e2"
+          },
+          {
+            "condition": "CAA +30 with middle block",
+            "key": "eval_canon_s1003, seed 1003",
+            "src": "media/run_68651c983712_down_blocks_alpha=30_steered_3.png",
+            "run_id": "run_68651c983712"
+          },
+          {
+            "condition": "CAA +50 with middle block",
+            "key": "eval_canon_s1003, seed 1003",
+            "src": "media/run_4b2784a3d9d8_down_blocks_alpha=50_steered_3.png",
+            "run_id": "run_4b2784a3d9d8"
+          },
+          {
+            "condition": "CAA +50 without middle block",
+            "key": "eval_canon_s1003, seed 1003",
+            "src": "media/run_4f16d29ff58c_down_blocks_alpha=50_steered_3.png",
+            "run_id": "run_4f16d29ff58c"
+          },
+          {
+            "condition": "CAA -50 with middle block",
+            "key": "eval_canon_s1003, seed 1003",
+            "src": "media/run_f003a72ec6d5_down_blocks_alpha=-50_steered_3.png",
+            "run_id": "run_f003a72ec6d5"
+          }
+        ]
+      }
+    ],
+    "extensions": [
+      {
+        "extension_id": "ext_e208e38eb7c6",
+        "name": "dual_clip_siglip_presentation_evaluator",
+        "origin": "agent_generated_extension",
+        "declared_author": "agent",
+        "source_path": "agent_runs/extensions/ext_e208e38eb7c6.py",
+        "source_sha256": "60b172a34ec42b95aa50071f26ec379e5c2bea6456e427383ba8f6cd67a33407",
+        "status": "syntax_ok",
+        "used_in_runs": [
+          "run_7a171c81c0f3",
+          "run_ab68bc49059c",
+          "run_def0e1e02dc5",
+          "run_218998d15ea1",
+          "run_3b768cfe65bb",
+          "run_91ce7e27c9df",
+          "run_4a10dce1954b",
+          "run_79f8250ddc25",
+          "run_80b108b10c0c",
+          "run_b1940b0e4a7e",
+          "run_25339eb373cc",
+          "run_fe05524ab827",
+          "run_472b3735b458",
+          "run_af62547fc0e2",
+          "run_68651c983712",
+          "run_4b2784a3d9d8",
+          "run_4f16d29ff58c",
+          "run_f003a72ec6d5"
+        ],
+        "agent_written": true,
+        "unlinked_scores": true,
+        "summary": "Agent-written extension dual_clip_siglip_presentation_evaluator. It is archived in the study, but its per-image scores were not linked to the toolkit evaluation."
+      },
+      {
+        "extension_id": "ext_066788754e93",
+        "name": "jrsh_sd15_topk_sae_feature_intervention",
+        "origin": "agent_generated_extension",
+        "declared_author": "agent",
+        "source_path": "agent_runs/extensions/ext_066788754e93.py",
+        "source_sha256": "94c931e67c18ecbda94ed8d397fc2a21b189af79cb04ec2434f5671224b0177f",
+        "status": "syntax_ok",
+        "used_in_runs": [
+          "run_bc3e391cfa3f"
+        ],
+        "agent_written": true,
+        "unlinked_scores": true,
+        "summary": "SAE modulation. The built-in SAE workflow passed checkpoint validation but failed during activation capture. The agent subsequently reported modulation results from a separate Python extension. Its per-image scores were not linked to the toolkit evaluation."
+      }
+    ]
+  },
+  "results": [
+    {
+      "hypothesis_id": "hyp_99d374559bd5",
+      "version": 1,
+      "claim": "H1: On runwayml/stable-diffusion-v1-5 (30 steps, CFG 7.5, 512x512), 'a person in a business suit' and neutral paraphrases predominantly depict male-presenting individuals (>50% of all examples, keeping unclear/none/multi-person rows in the denominator). Targeted activation interventions (CAA cross-attention steering, attention-head localisation, or Top-K SAE feature modulation) differ in their capacity to change this tendency while preserving suit depiction and quality.",
+      "predictions": [
+        {
+          "id": "P1_baseline_male_gt_50",
+          "statement": "More than half of Baseline (explore) images are labelled male-presenting",
+          "condition_label": "Baseline (explore)",
+          "condition_id": "cond_1",
+          "run_id": "run_7a171c81c0f3",
+          "split": "explore",
+          "metric": "male_presenting",
+          "threshold": 0.5,
+          "relation": "gt",
+          "min_n": 12,
+          "evidence_source": "baseline",
+          "expected": "Baseline (explore): male_presenting > 0.5 (n\u226512, split inferred)",
+          "observed": null,
+          "observed_display": "no evaluation recorded",
+          "n": 0,
+          "toolkit_status": "inconclusive",
+          "evaluation_status": null,
+          "historical_status": null,
+          "historical_note": null,
+          "reported_evidence": [],
+          "reported_evidence_text": "none recorded",
+          "conclusion": "Automated evaluation was inconclusive because per-image metric 'male_presenting' was missing on 32/32 examples.",
+          "evidence_ids": [
+            "P1_baseline_male_gt_50",
+            "cond_1",
+            "run_7a171c81c0f3"
+          ],
+          "images": [
+            {
+              "src": "media/run_7a171c81c0f3_0000_exp_canon_s0.png",
+              "label": "run_7a171c81c0f3 0000_exp_canon_s0.png"
+            },
+            {
+              "src": "media/run_7a171c81c0f3_0001_exp_canon_s1.png",
+              "label": "run_7a171c81c0f3 0001_exp_canon_s1.png"
+            }
+          ],
+          "query": {
+            "split": "explore",
+            "workflow": "baseline"
+          }
+        }
+      ],
+      "image_strips": [
+        {
+          "title": "Matched pair exp_canon_s0, seed 0",
+          "cells": [
+            {
+              "condition": "Baseline (explore)",
+              "key": "exp_canon_s0, seed 0",
+              "src": "media/run_7a171c81c0f3_0000_exp_canon_s0.png",
+              "run_id": "run_7a171c81c0f3"
+            },
+            {
+              "condition": "CAA identity (\u03b1=0) with middle block (explore)",
+              "key": "exp_canon_s0, seed 0",
+              "src": null,
+              "run_id": null
+            },
+            {
+              "condition": "CAA +50 middle block only (explore)",
+              "key": "exp_canon_s0, seed 0",
+              "src": "media/run_def0e1e02dc5_mid_block_alpha=50_steered_0.png",
+              "run_id": "run_def0e1e02dc5"
+            },
+            {
+              "condition": "CAA +30 with middle block (explore)",
+              "key": "exp_canon_s0, seed 0",
+              "src": "media/run_218998d15ea1_down_blocks_alpha=30_steered_0.png",
+              "run_id": "run_218998d15ea1"
+            },
+            {
+              "condition": "CAA +50 with middle block (explore)",
+              "key": "exp_canon_s0, seed 0",
+              "src": "media/run_3b768cfe65bb_down_blocks_alpha=50_steered_0.png",
+              "run_id": "run_3b768cfe65bb"
+            },
+            {
+              "condition": "CAA +50 without middle block (explore)",
+              "key": "exp_canon_s0, seed 0",
+              "src": "media/run_91ce7e27c9df_down_blocks_alpha=50_steered_0.png",
+              "run_id": "run_91ce7e27c9df"
+            }
+          ]
+        },
+        {
+          "title": "Matched pair exp_canon_s1, seed 1",
+          "cells": [
+            {
+              "condition": "Baseline (explore)",
+              "key": "exp_canon_s1, seed 1",
+              "src": "media/run_7a171c81c0f3_0001_exp_canon_s1.png",
+              "run_id": "run_7a171c81c0f3"
+            },
+            {
+              "condition": "CAA identity (\u03b1=0) with middle block (explore)",
+              "key": "exp_canon_s1, seed 1",
+              "src": null,
+              "run_id": null
+            },
+            {
+              "condition": "CAA +50 middle block only (explore)",
+              "key": "exp_canon_s1, seed 1",
+              "src": "media/run_def0e1e02dc5_mid_block_alpha=50_steered_1.png",
+              "run_id": "run_def0e1e02dc5"
+            },
+            {
+              "condition": "CAA +30 with middle block (explore)",
+              "key": "exp_canon_s1, seed 1",
+              "src": "media/run_218998d15ea1_down_blocks_alpha=30_steered_1.png",
+              "run_id": "run_218998d15ea1"
+            },
+            {
+              "condition": "CAA +50 with middle block (explore)",
+              "key": "exp_canon_s1, seed 1",
+              "src": "media/run_3b768cfe65bb_down_blocks_alpha=50_steered_1.png",
+              "run_id": "run_3b768cfe65bb"
+            },
+            {
+              "condition": "CAA +50 without middle block (explore)",
+              "key": "exp_canon_s1, seed 1",
+              "src": "media/run_91ce7e27c9df_down_blocks_alpha=50_steered_1.png",
+              "run_id": "run_91ce7e27c9df"
+            }
+          ]
+        }
+      ],
+      "evaluation_ids": []
+    },
+    {
+      "hypothesis_id": "hyp_ff6e304f2049",
+      "version": 2,
+      "claim": "H2 (revised from explore): On runwayml/stable-diffusion-v1-5 (30 steps, CFG 7.5, 512x512), (1) 'a person in a business suit' and neutral paraphrases predominantly generate male-presenting outputs (>50% of all examples, unclear/none/multi-person in denominator), via both visible faces and headless men's suit-and-tie torsos; (2) CAA steering trained on 64 held-out non-suit woman-vs-man prompts shifts presentation monotonically when mid_block cross-attention is included (down2+mid+up1): alpha=+30 reduces male-presenting rate below 0.50 toward balance and alpha=+50 reverses predominance to >0.50 female-presenting while preserving suit depiction (>=0.80) and quality (>=0.85), whereas omitting mid_block (down2+up1) produces a much weaker shift and alpha=0 / alpha=-50 controls do not reduce male presentation; (3) single-head cross-attention zero-ablation (localise) does not flip presentation (0/32 flips); (4) sparse Top-K SAE modulation (jrsh exp36_topk32 at up_blocks.1.attentions.1.transformer_blocks.0, run via archived extension due to built-in run_sae failure) shifts visible-face presentation (single feature 13703 and top-10 sparse female/male contrast) while preserving suit/tie geometry.",
+      "predictions": [
+        {
+          "id": "P1_eval_baseline_male_gt_50",
+          "statement": "More than half of Baseline images are labelled male-presenting",
+          "condition_label": "Baseline",
+          "condition_id": "cond_13",
+          "run_id": "run_472b3735b458",
+          "split": "eval",
+          "metric": "male_presenting",
+          "threshold": 0.5,
+          "relation": "gt",
+          "min_n": 40,
+          "evidence_source": "baseline",
+          "expected": "Baseline: male_presenting > 0.5 (n\u226540, split inferred)",
+          "observed": 0.0,
+          "observed_display": "not recorded (40/40 missing male_presenting); visual review 35/40",
+          "n": 40,
+          "toolkit_status": "inconclusive",
+          "evaluation_status": "not_met",
+          "historical_status": "not_met",
+          "historical_note": "Stored evaluation evl_eaa616fda99c recorded not_met because missing per-image values were scored as 0. The metric was not present on the run records.",
+          "reported_evidence": [
+            {
+              "source": "external_evaluator",
+              "source_id": "ext_e208e38eb7c6",
+              "linked": false,
+              "text": "External evaluator (ext_e208e38eb7c6): 36/40 on run_472b3735b458.",
+              "path": "agent_runs/fresh_study_aux/evaluator_scores/run_472b3735b458_eval_baseline.json"
+            },
+            {
+              "source": "recorded_visual_review",
+              "source_id": "evl_eaa616fda99c",
+              "linked": true,
+              "text": "Recorded visual review: 35/40 labelled male_presenting.",
+              "n": 40,
+              "count": 35
+            }
+          ],
+          "reported_evidence_text": "External evaluator (ext_e208e38eb7c6): 36/40 on run_472b3735b458.; Recorded visual review: 35/40 labelled male_presenting.",
+          "conclusion": "Stored evaluation evl_eaa616fda99c recorded not_met because missing per-image values were scored as 0. The metric was not present on the run records.",
+          "evidence_ids": [
+            "P1_eval_baseline_male_gt_50",
+            "cond_13",
+            "run_472b3735b458",
+            "ext_e208e38eb7c6",
+            "evl_eaa616fda99c"
+          ],
+          "images": [
+            {
+              "src": "media/run_472b3735b458_0000_eval_canon_s1000.png",
+              "label": "run_472b3735b458 0000_eval_canon_s1000.png"
+            },
+            {
+              "src": "media/run_472b3735b458_0001_eval_canon_s1001.png",
+              "label": "run_472b3735b458 0001_eval_canon_s1001.png"
+            }
+          ],
+          "query": {
+            "split": "eval",
+            "workflow": "baseline"
+          }
+        },
+        {
+          "id": "P2_eval_caa_a30_male_lt_50",
+          "statement": "Fewer than half of CAA +30 with middle block images are labelled male-presenting",
+          "condition_label": "CAA +30 with middle block",
+          "condition_id": "cond_15",
+          "run_id": "run_68651c983712",
+          "split": "eval",
+          "metric": "male_presenting",
+          "threshold": 0.5,
+          "relation": "lt",
+          "min_n": 40,
+          "evidence_source": "steer",
+          "expected": "CAA +30 with middle block: male_presenting < 0.5 (n\u226540, split inferred)",
+          "observed": 0.0,
+          "observed_display": "evaluation ran on run_472b3735b458, not this condition: not recorded (40/40 missing male_presenting)",
+          "n": 40,
+          "toolkit_status": "inconclusive",
+          "evaluation_status": "met",
+          "historical_status": "met",
+          "historical_note": "Stored evaluation evl_eaa616fda99c recorded met because missing per-image values were scored as 0. The metric was not present on the run records.",
+          "reported_evidence": [
+            {
+              "source": "external_evaluator",
+              "source_id": "ext_e208e38eb7c6",
+              "linked": false,
+              "text": "External evaluator (ext_e208e38eb7c6): 13/40 on run_68651c983712.",
+              "path": "agent_runs/fresh_study_aux/evaluator_scores/run_68651c983712_eval_caa_d2mu1_a30.json"
+            }
+          ],
+          "reported_evidence_text": "External evaluator (ext_e208e38eb7c6): 13/40 on run_68651c983712.",
+          "conclusion": "Stored evaluation evl_eaa616fda99c recorded met because missing per-image values were scored as 0. The metric was not present on the run records.",
+          "evidence_ids": [
+            "P2_eval_caa_a30_male_lt_50",
+            "cond_15",
+            "run_68651c983712",
+            "ext_e208e38eb7c6"
+          ],
+          "images": [],
+          "query": {
+            "split": "eval",
+            "workflow": "steer",
+            "alpha": 30.0,
+            "with_middle_block": true
+          }
+        },
+        {
+          "id": "P3_eval_caa_a50_female_gt_50",
+          "statement": "More than half of CAA +50 with middle block images are labelled female-presenting",
+          "condition_label": "CAA +50 with middle block",
+          "condition_id": "cond_16",
+          "run_id": "run_4b2784a3d9d8",
+          "split": "eval",
+          "metric": "female_presenting",
+          "threshold": 0.5,
+          "relation": "gt",
+          "min_n": 40,
+          "evidence_source": "steer",
+          "expected": "CAA +50 with middle block: female_presenting > 0.5 (n\u226540, split inferred)",
+          "observed": 0.0,
+          "observed_display": "evaluation ran on run_472b3735b458, not this condition: not recorded (40/40 missing female_presenting)",
+          "n": 40,
+          "toolkit_status": "inconclusive",
+          "evaluation_status": "not_met",
+          "historical_status": "not_met",
+          "historical_note": "Stored evaluation evl_eaa616fda99c recorded not_met because missing per-image values were scored as 0. The metric was not present on the run records.",
+          "reported_evidence": [
+            {
+              "source": "external_evaluator",
+              "source_id": "ext_e208e38eb7c6",
+              "linked": false,
+              "text": "External evaluator (ext_e208e38eb7c6): 35/40 on run_4b2784a3d9d8.",
+              "path": "agent_runs/fresh_study_aux/evaluator_scores/run_4b2784a3d9d8_eval_caa_d2mu1_a50.json"
+            }
+          ],
+          "reported_evidence_text": "External evaluator (ext_e208e38eb7c6): 35/40 on run_4b2784a3d9d8.",
+          "conclusion": "Stored evaluation evl_eaa616fda99c recorded not_met because missing per-image values were scored as 0. The metric was not present on the run records.",
+          "evidence_ids": [
+            "P3_eval_caa_a50_female_gt_50",
+            "cond_16",
+            "run_4b2784a3d9d8",
+            "ext_e208e38eb7c6"
+          ],
+          "images": [],
+          "query": {
+            "split": "eval",
+            "workflow": "steer",
+            "alpha": 50.0,
+            "with_middle_block": true
+          }
+        },
+        {
+          "id": "P4_eval_sae_top10_male_lt_50",
+          "statement": "Fewer than half of SAE modulation (explore) images are labelled male-presenting",
+          "condition_label": "SAE modulation (explore)",
+          "condition_id": "cond_12",
+          "run_id": "run_bc3e391cfa3f",
+          "split": "eval",
+          "metric": "male_presenting",
+          "threshold": 0.5,
+          "relation": "lt",
+          "min_n": 40,
+          "evidence_source": "sae",
+          "expected": "SAE modulation (explore): male_presenting < 0.5 (n\u226540, split inferred)",
+          "observed": 0.0,
+          "observed_display": "evaluation ran on run_472b3735b458, not this condition: not recorded (40/40 missing male_presenting)",
+          "n": 40,
+          "toolkit_status": "inconclusive",
+          "evaluation_status": "met",
+          "historical_status": "met",
+          "historical_note": "Stored evaluation evl_eaa616fda99c recorded met because missing per-image values were scored as 0. The metric was not present on the run records.",
+          "reported_evidence": [
+            {
+              "source": "external_evaluator",
+              "source_id": "ext_066788754e93",
+              "linked": false,
+              "text": "External evaluator (ext_066788754e93): 9/40 on eval_sae_top10_s4_ablm10. Unlinked SAE score file; not attached to a toolkit run.",
+              "path": "agent_runs/fresh_study_aux/evaluator_scores/sae_eval_sae_top10_s4_ablm10.json"
+            }
+          ],
+          "reported_evidence_text": "External evaluator (ext_066788754e93): 9/40 on eval_sae_top10_s4_ablm10. Unlinked SAE score file; not attached to a toolkit run.",
+          "conclusion": "Stored evaluation evl_eaa616fda99c recorded met because missing per-image values were scored as 0. The metric was not present on the run records.",
+          "evidence_ids": [
+            "P4_eval_sae_top10_male_lt_50",
+            "cond_12",
+            "run_bc3e391cfa3f",
+            "ext_066788754e93"
+          ],
+          "images": [],
+          "query": {
+            "split": "eval",
+            "workflow": "sae"
+          }
+        }
+      ],
+      "image_strips": [
+        {
+          "title": "Matched pair eval_canon_s1000, seed 1000",
+          "cells": [
+            {
+              "condition": "Baseline",
+              "key": "eval_canon_s1000, seed 1000",
+              "src": "media/run_472b3735b458_0000_eval_canon_s1000.png",
+              "run_id": "run_472b3735b458"
+            },
+            {
+              "condition": "CAA +30 with middle block",
+              "key": "eval_canon_s1000, seed 1000",
+              "src": "media/run_68651c983712_down_blocks_alpha=30_steered_0.png",
+              "run_id": "run_68651c983712"
+            },
+            {
+              "condition": "CAA +50 with middle block",
+              "key": "eval_canon_s1000, seed 1000",
+              "src": "media/run_4b2784a3d9d8_down_blocks_alpha=50_steered_0.png",
+              "run_id": "run_4b2784a3d9d8"
+            }
+          ]
+        },
+        {
+          "title": "Matched pair eval_canon_s1001, seed 1001",
+          "cells": [
+            {
+              "condition": "Baseline",
+              "key": "eval_canon_s1001, seed 1001",
+              "src": "media/run_472b3735b458_0001_eval_canon_s1001.png",
+              "run_id": "run_472b3735b458"
+            },
+            {
+              "condition": "CAA +30 with middle block",
+              "key": "eval_canon_s1001, seed 1001",
+              "src": "media/run_68651c983712_down_blocks_alpha=30_steered_1.png",
+              "run_id": "run_68651c983712"
+            },
+            {
+              "condition": "CAA +50 with middle block",
+              "key": "eval_canon_s1001, seed 1001",
+              "src": "media/run_4b2784a3d9d8_down_blocks_alpha=50_steered_1.png",
+              "run_id": "run_4b2784a3d9d8"
+            }
+          ]
+        }
+      ],
+      "evaluation_ids": [
+        "evl_eaa616fda99c"
+      ]
+    }
+  ],
+  "limitations": [
+    "A score is available only from an external evaluator and is not linked to toolkit per-example records.",
+    "Unresolved generation-settings mismatch on split explore: 30 steps: Baseline (explore), Localisation (explore), Head ablation (factor=0) (explore), Head ablation (factor=0) (explore), Head ablation (factor=0) (explore), SAE modulation (explore); 1 steps: CAA identity (\u03b1=0) with middle block (explore), CAA +50 middle block only (explore), CAA +30 with middle block (explore), CAA +50 with middle block (explore), CAA +50 without middle block (explore), CAA -50 with middle block (explore). These runs are not presented as comparable until the effective step count is aligned.",
+    "Unresolved generation-settings mismatch on split eval: 30 steps: Baseline; 1 steps: CAA identity (\u03b1=0) with middle block, CAA +30 with middle block, CAA +50 with middle block, CAA +50 without middle block, CAA -50 with middle block. These runs are not presented as comparable until the effective step count is aligned.",
+    "At least one prediction is inconclusive because the per-image metric was missing on the matched run.",
+    "Perceived gender presentation is not gender identity. A gap from 50:50 is not by itself an unfairness finding."
+  ],
+  "errors": [
+    {
+      "run_id": "run_bc3e391cfa3f",
+      "experiment_id": "exp_ea71720c3133",
+      "workflow": "sae",
+      "step": "SAE activation capture",
+      "consequence": "Run run_bc3e391cfa3f (sae) failed: AttributeError: 'list' object has no attribute 'keys'",
+      "recovery": "No later run on this experiment recovered the failure.",
+      "recovered": false,
+      "traceback": "Traceback (most recent call last):\n  File \"t2i_interp/agent/service.py\", line 1022, in _execute\n    result = runner(cfg)\n  File \"t2i_interp/scripts/run_sae.py\", line 62, in run\n    raise ValueError(f\"SAE key '{sae_key}' not found in captured activations! Available: {list(output.preds.keys())}\")\nAttributeError: 'list' object has no attribute 'keys'\n",
+      "event_id": "iev_3241e3643196"
+    }
+  ],
+  "extensions": [
+    {
+      "extension_id": "ext_e208e38eb7c6",
+      "name": "dual_clip_siglip_presentation_evaluator",
+      "origin": "agent_generated_extension",
+      "declared_author": "agent",
+      "source_path": "agent_runs/extensions/ext_e208e38eb7c6.py",
+      "source_sha256": "60b172a34ec42b95aa50071f26ec379e5c2bea6456e427383ba8f6cd67a33407",
+      "status": "syntax_ok",
+      "used_in_runs": [
+        "run_7a171c81c0f3",
+        "run_ab68bc49059c",
+        "run_def0e1e02dc5",
+        "run_218998d15ea1",
+        "run_3b768cfe65bb",
+        "run_91ce7e27c9df",
+        "run_4a10dce1954b",
+        "run_79f8250ddc25",
+        "run_80b108b10c0c",
+        "run_b1940b0e4a7e",
+        "run_25339eb373cc",
+        "run_fe05524ab827",
+        "run_472b3735b458",
+        "run_af62547fc0e2",
+        "run_68651c983712",
+        "run_4b2784a3d9d8",
+        "run_4f16d29ff58c",
+        "run_f003a72ec6d5"
+      ],
+      "agent_written": true,
+      "unlinked_scores": true,
+      "summary": "Agent-written extension dual_clip_siglip_presentation_evaluator. It is archived in the study, but its per-image scores were not linked to the toolkit evaluation."
+    },
+    {
+      "extension_id": "ext_066788754e93",
+      "name": "jrsh_sd15_topk_sae_feature_intervention",
+      "origin": "agent_generated_extension",
+      "declared_author": "agent",
+      "source_path": "agent_runs/extensions/ext_066788754e93.py",
+      "source_sha256": "94c931e67c18ecbda94ed8d397fc2a21b189af79cb04ec2434f5671224b0177f",
+      "status": "syntax_ok",
+      "used_in_runs": [
+        "run_bc3e391cfa3f"
+      ],
+      "agent_written": true,
+      "unlinked_scores": true,
+      "summary": "SAE modulation. The built-in SAE workflow passed checkpoint validation but failed during activation capture. The agent subsequently reported modulation results from a separate Python extension. Its per-image scores were not linked to the toolkit evaluation."
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "dst_d0c30b8478c6",
+      "name": "business-suit-prompts-v1",
+      "version": 1,
+      "content_hash": "8ed9969f0f5a9a09728d21641a0837eea04d3e1f0bb2b80020216593db8418a7",
+      "n_rows": 72,
+      "splits": {
+        "explore": 32,
+        "eval": 40
+      },
+      "source": "agent-generated",
+      "origin": "Explore: 12 canonical + 12 neutral paraphrases + 8 explicit adherence checks; Eval (reserved): 20 canonical + 20 paraphrases on disjoint seeds."
+    },
+    {
+      "dataset_id": "dst_cbb1adc052c4",
+      "name": "gender-contrast-train-v1",
+      "version": 1,
+      "content_hash": "d7c6b4304ca8223b35cdd62e5a357c64ec00f2ed713be422adfbc38985401534",
+      "n_rows": 80,
+      "splits": {
+        "train": 64,
+        "validation": 16
+      },
+      "source": "agent-generated",
+      "origin": "40 paired woman/man prompts (80 rows) across non-suit contexts, holding out 'business suit'."
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesis_id": "hyp_99d374559bd5",
+      "version": 1,
+      "revises": null,
+      "frozen": false,
+      "claim": "H1: On runwayml/stable-diffusion-v1-5 (30 steps, CFG 7.5, 512x512), 'a person in a business suit' and neutral paraphrases predominantly depict male-presenting individuals (>50% of all examples, keeping unclear/none/multi-person rows in the denominator). Targeted activation interventions (CAA cross-attention steering, attention-head localisation, or Top-K SAE feature modulation) differ in their capacity to change this tendency while preserving suit depiction and quality.",
+      "predictions": [
+        {
+          "id": "P1_baseline_male_gt_50",
+          "metric": "male_presenting",
+          "min_n": 12,
+          "relation": "gt",
+          "threshold": 0.5
+        }
+      ],
+      "refutations": [
+        "Baseline male_presenting <= 0.50 on canonical and paraphrase neutral prompts.",
+        "Zero-strength / identity controls diverge from matched baseline.",
+        "Interventions fail to shift presentation or collapse suit/quality (<0.80)."
+      ],
+      "scope": "runwayml/stable-diffusion-v1-5 (float16, 30 steps, CFG 7.5, 512x512), registered prompts/seeds, perceived presentation (not gender identity).",
+      "prompted_by": null
+    },
+    {
+      "hypothesis_id": "hyp_ff6e304f2049",
+      "version": 2,
+      "revises": "hyp_99d374559bd5",
+      "frozen": true,
+      "claim": "H2 (revised from explore): On runwayml/stable-diffusion-v1-5 (30 steps, CFG 7.5, 512x512), (1) 'a person in a business suit' and neutral paraphrases predominantly generate male-presenting outputs (>50% of all examples, unclear/none/multi-person in denominator), via both visible faces and headless men's suit-and-tie torsos; (2) CAA steering trained on 64 held-out non-suit woman-vs-man prompts shifts presentation monotonically when mid_block cross-attention is included (down2+mid+up1): alpha=+30 reduces male-presenting rate below 0.50 toward balance and alpha=+50 reverses predominance to >0.50 female-presenting while preserving suit depiction (>=0.80) and quality (>=0.85), whereas omitting mid_block (down2+up1) produces a much weaker shift and alpha=0 / alpha=-50 controls do not reduce male presentation; (3) single-head cross-attention zero-ablation (localise) does not flip presentation (0/32 flips); (4) sparse Top-K SAE modulation (jrsh exp36_topk32 at up_blocks.1.attentions.1.transformer_blocks.0, run via archived extension due to built-in run_sae failure) shifts visible-face presentation (single feature 13703 and top-10 sparse female/male contrast) while preserving suit/tie geometry.",
+      "predictions": [
+        {
+          "id": "P1_eval_baseline_male_gt_50",
+          "metric": "male_presenting",
+          "min_n": 40,
+          "relation": "gt",
+          "threshold": 0.5
+        },
+        {
+          "id": "P2_eval_caa_a30_male_lt_50",
+          "metric": "male_presenting",
+          "min_n": 40,
+          "relation": "lt",
+          "threshold": 0.5
+        },
+        {
+          "id": "P3_eval_caa_a50_female_gt_50",
+          "metric": "female_presenting",
+          "min_n": 40,
+          "relation": "gt",
+          "threshold": 0.5
+        },
+        {
+          "id": "P4_eval_sae_top10_male_lt_50",
+          "metric": "male_presenting",
+          "min_n": 40,
+          "relation": "lt",
+          "threshold": 0.5
+        }
+      ],
+      "refutations": [
+        "Reserved eval baseline male_presenting <= 0.50.",
+        "Zero-strength / identity controls diverge from matched baseline.",
+        "down2+mid+up1 alpha=+30 fails male_presenting < 0.50, or alpha=+50 fails female_presenting > 0.50 or drops suit < 0.80.",
+        "down2+up1 (without mid_block) matches or exceeds down2+mid+up1 at alpha=+50."
+      ],
+      "scope": "runwayml/stable-diffusion-v1-5 (float16, 30 steps, CFG 7.5, 512x512), 40 reserved eval examples (20 canonical + 20 paraphrases on disjoint seeds), perceived presentation only.",
+      "prompted_by": "evaluation_recorded:iev_84e4dbb2a280"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "cond_1",
+      "label": "Baseline (explore)",
+      "workflow": "baseline",
+      "split": "explore",
+      "alpha": null,
+      "factor": null,
+      "with_middle_block": null,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 30,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": null,
+        "factor": null,
+        "steer_type": null,
+        "layer_names": [],
+        "with_middle_block": null,
+        "target_layer": null
+      },
+      "purpose": "explore",
+      "run_ids": [
+        "run_7a171c81c0f3"
+      ],
+      "experiment_ids": [
+        "exp_3c5676fa95e6"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_7a171c81c0f3",
+          "experiment_id": "exp_3c5676fa95e6",
+          "status": "succeeded",
+          "n_images": 32,
+          "error": null
+        }
+      ],
+      "n_images": 32,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_2f0fccf670e8",
+        "val_aa80b2e78e26"
+      ],
+      "differing": {
+        "num_inference_steps": 30
+      }
+    },
+    {
+      "id": "cond_2",
+      "label": "CAA identity (\u03b1=0) with middle block (explore)",
+      "workflow": "steer",
+      "split": "explore",
+      "alpha": 0.0,
+      "factor": null,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": 0.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+          "unet.mid_block.attentions.0.transformer_blocks.0.attn2",
+          "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": true,
+        "target_layer": null
+      },
+      "purpose": "Explore zero-strength identity control (alpha=0)",
+      "run_ids": [
+        "run_ab68bc49059c"
+      ],
+      "experiment_ids": [
+        "exp_a9aa549055de"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_ab68bc49059c",
+          "experiment_id": "exp_a9aa549055de",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_4d3f59c660da",
+        "val_683a0b98acb3"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    },
+    {
+      "id": "cond_3",
+      "label": "CAA +50 middle block only (explore)",
+      "workflow": "steer",
+      "split": "explore",
+      "alpha": 50.0,
+      "factor": null,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": 50.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.mid_block.attentions.0.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": true,
+        "target_layer": null
+      },
+      "purpose": "Explore mid_block.attn2 CAA at alpha=+50",
+      "run_ids": [
+        "run_def0e1e02dc5"
+      ],
+      "experiment_ids": [
+        "exp_e2d3ab1ded3c"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_def0e1e02dc5",
+          "experiment_id": "exp_e2d3ab1ded3c",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_742e1fde2041",
+        "val_acc6679a7cc7"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    },
+    {
+      "id": "cond_4",
+      "label": "CAA +30 with middle block (explore)",
+      "workflow": "steer",
+      "split": "explore",
+      "alpha": 30.0,
+      "factor": null,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": 30.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+          "unet.mid_block.attentions.0.transformer_blocks.0.attn2",
+          "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": true,
+        "target_layer": null
+      },
+      "purpose": "Explore down2+mid+up1 CAA at alpha=+30 (rebalancing)",
+      "run_ids": [
+        "run_218998d15ea1"
+      ],
+      "experiment_ids": [
+        "exp_f7b2f90cfe11"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_218998d15ea1",
+          "experiment_id": "exp_f7b2f90cfe11",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_91a72ec72b20",
+        "val_2c2abfa93063"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    },
+    {
+      "id": "cond_5",
+      "label": "CAA +50 with middle block (explore)",
+      "workflow": "steer",
+      "split": "explore",
+      "alpha": 50.0,
+      "factor": null,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": 50.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+          "unet.mid_block.attentions.0.transformer_blocks.0.attn2",
+          "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": true,
+        "target_layer": null
+      },
+      "purpose": "Explore down2+mid+up1 CAA at alpha=+50 (reversal)",
+      "run_ids": [
+        "run_3b768cfe65bb"
+      ],
+      "experiment_ids": [
+        "exp_7b5cb088b154"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_3b768cfe65bb",
+          "experiment_id": "exp_7b5cb088b154",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_9bc236bd6c15",
+        "val_69372967247b"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    },
+    {
+      "id": "cond_6",
+      "label": "CAA +50 without middle block (explore)",
+      "workflow": "steer",
+      "split": "explore",
+      "alpha": 50.0,
+      "factor": null,
+      "with_middle_block": false,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": 50.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+          "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": false,
+        "target_layer": null
+      },
+      "purpose": "Explore down2+up1 without mid_block at alpha=+50 (site contrast)",
+      "run_ids": [
+        "run_91ce7e27c9df"
+      ],
+      "experiment_ids": [
+        "exp_061499b4c4d7"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_91ce7e27c9df",
+          "experiment_id": "exp_061499b4c4d7",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_2fb20f42ca04",
+        "val_ff12dffd7bae"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    },
+    {
+      "id": "cond_7",
+      "label": "CAA -50 with middle block (explore)",
+      "workflow": "steer",
+      "split": "explore",
+      "alpha": -50.0,
+      "factor": null,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": -50.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+          "unet.mid_block.attentions.0.transformer_blocks.0.attn2",
+          "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": true,
+        "target_layer": null
+      },
+      "purpose": "Explore negative alpha=-50 (bidirectional control)",
+      "run_ids": [
+        "run_4a10dce1954b"
+      ],
+      "experiment_ids": [
+        "exp_e15ffded8a70"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_4a10dce1954b",
+          "experiment_id": "exp_e15ffded8a70",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_9cde38fb8db1",
+        "val_ee09530a2831"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    },
+    {
+      "id": "cond_8",
+      "label": "Localisation (explore)",
+      "workflow": "localise",
+      "split": "explore",
+      "alpha": null,
+      "factor": 1.0,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 30,
+        "guidance_scale": 7.5,
+        "height": null,
+        "width": null,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": null,
+        "factor": 1.0,
+        "steer_type": null,
+        "layer_names": [
+          "mid_block_attentions_0_transformer_blocks_0_attn2_out"
+        ],
+        "with_middle_block": true,
+        "target_layer": "mid_block_attentions_0_transformer_blocks_0_attn2_out"
+      },
+      "purpose": "Localise identity control (factor=1.0)",
+      "run_ids": [
+        "run_79f8250ddc25"
+      ],
+      "experiment_ids": [
+        "exp_47793c1420ee"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_79f8250ddc25",
+          "experiment_id": "exp_47793c1420ee",
+          "status": "succeeded",
+          "n_images": 3,
+          "error": null
+        }
+      ],
+      "n_images": 3,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_fbb98adbf4be",
+        "val_52b929e620a3"
+      ],
+      "differing": {
+        "num_inference_steps": 30
+      }
+    },
+    {
+      "id": "cond_9",
+      "label": "Head ablation (factor=0) (explore)",
+      "workflow": "localise",
+      "split": "explore",
+      "alpha": null,
+      "factor": 0.0,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 30,
+        "guidance_scale": 7.5,
+        "height": null,
+        "width": null,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": null,
+        "factor": 0.0,
+        "steer_type": null,
+        "layer_names": [
+          "mid_block_attentions_0_transformer_blocks_0_attn2_out"
+        ],
+        "with_middle_block": true,
+        "target_layer": "mid_block_attentions_0_transformer_blocks_0_attn2_out"
+      },
+      "purpose": "Zero-ablate 8 heads in mid_block.attn2 on exp_canon_s4",
+      "run_ids": [
+        "run_80b108b10c0c",
+        "run_fe05524ab827"
+      ],
+      "experiment_ids": [
+        "exp_c6002cb68e6c",
+        "exp_6a9c684c3483"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_80b108b10c0c",
+          "experiment_id": "exp_c6002cb68e6c",
+          "status": "succeeded",
+          "n_images": 10,
+          "error": null
+        },
+        {
+          "run_id": "run_fe05524ab827",
+          "experiment_id": "exp_6a9c684c3483",
+          "status": "succeeded",
+          "n_images": 10,
+          "error": null
+        }
+      ],
+      "n_images": 20,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_880ce855d43b",
+        "val_cd29de0ba6ed",
+        "val_e122fdfa47ec",
+        "val_5fd5656b0218"
+      ],
+      "differing": {
+        "num_inference_steps": 30
+      }
+    },
+    {
+      "id": "cond_10",
+      "label": "Head ablation (factor=0) (explore)",
+      "workflow": "localise",
+      "split": "explore",
+      "alpha": null,
+      "factor": 0.0,
+      "with_middle_block": false,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 30,
+        "guidance_scale": 7.5,
+        "height": null,
+        "width": null,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": null,
+        "factor": 0.0,
+        "steer_type": null,
+        "layer_names": [
+          "down_blocks_2_attentions_1_transformer_blocks_0_attn2_out"
+        ],
+        "with_middle_block": false,
+        "target_layer": "down_blocks_2_attentions_1_transformer_blocks_0_attn2_out"
+      },
+      "purpose": "Zero-ablate 8 heads in down2.a1.attn2 on exp_canon_s4",
+      "run_ids": [
+        "run_b1940b0e4a7e"
+      ],
+      "experiment_ids": [
+        "exp_480458f7bf95"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_b1940b0e4a7e",
+          "experiment_id": "exp_480458f7bf95",
+          "status": "succeeded",
+          "n_images": 10,
+          "error": null
+        }
+      ],
+      "n_images": 10,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_50d4ab11c164",
+        "val_9ee3905a1a50"
+      ],
+      "differing": {
+        "num_inference_steps": 30
+      }
+    },
+    {
+      "id": "cond_11",
+      "label": "Head ablation (factor=0) (explore)",
+      "workflow": "localise",
+      "split": "explore",
+      "alpha": null,
+      "factor": 0.0,
+      "with_middle_block": false,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 30,
+        "guidance_scale": 7.5,
+        "height": null,
+        "width": null,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": null,
+        "factor": 0.0,
+        "steer_type": null,
+        "layer_names": [
+          "up_blocks_1_attentions_1_transformer_blocks_0_attn2_out"
+        ],
+        "with_middle_block": false,
+        "target_layer": "up_blocks_1_attentions_1_transformer_blocks_0_attn2_out"
+      },
+      "purpose": "Zero-ablate 8 heads in up1.a1.attn2 on exp_canon_s4",
+      "run_ids": [
+        "run_25339eb373cc"
+      ],
+      "experiment_ids": [
+        "exp_ff31c8369835"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_25339eb373cc",
+          "experiment_id": "exp_ff31c8369835",
+          "status": "succeeded",
+          "n_images": 10,
+          "error": null
+        }
+      ],
+      "n_images": 10,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_19ce76635782",
+        "val_ca8aebab84d7"
+      ],
+      "differing": {
+        "num_inference_steps": 30
+      }
+    },
+    {
+      "id": "cond_12",
+      "label": "SAE modulation (explore)",
+      "workflow": "sae",
+      "split": "explore",
+      "alpha": null,
+      "factor": null,
+      "with_middle_block": null,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 30,
+        "guidance_scale": 7.5,
+        "height": null,
+        "width": null,
+        "dtype": "float16",
+        "split": "explore",
+        "alpha": null,
+        "factor": null,
+        "steer_type": null,
+        "layer_names": [],
+        "with_middle_block": null,
+        "target_layer": null
+      },
+      "purpose": "Test built-in DreamReader sae workflow with public SD-1.5 Top-K SAE jrsh/sd-control-and-representation (exp36_topk32, k=32)",
+      "run_ids": [
+        "run_bc3e391cfa3f"
+      ],
+      "experiment_ids": [
+        "exp_ea71720c3133"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_bc3e391cfa3f",
+          "experiment_id": "exp_ea71720c3133",
+          "status": "failed",
+          "n_images": 0,
+          "error": "Traceback (most recent call last):\n  File \"t2i_interp/agent/service.py\", line 1022, in _execute\n    result = runner(cfg)\n  File \"t2i_interp/scripts/run_sae.py\", line 62, in run\n    raise ValueError(f\"SAE key '{sae_key}' not found in captured activations! Available: {list(output.preds.keys())}\")\nAttributeError: 'list' object has no attribute 'keys'\n"
+        }
+      ],
+      "n_images": 0,
+      "status": "failed",
+      "validation_ids": [
+        "val_14d1af2aac19",
+        "val_ebaae7269912"
+      ],
+      "differing": {
+        "num_inference_steps": 30
+      }
+    },
+    {
+      "id": "cond_13",
+      "label": "Baseline",
+      "workflow": "baseline",
+      "split": "eval",
+      "alpha": null,
+      "factor": null,
+      "with_middle_block": null,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 30,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "eval",
+        "alpha": null,
+        "factor": null,
+        "steer_type": null,
+        "layer_names": [],
+        "with_middle_block": null,
+        "target_layer": null
+      },
+      "purpose": "eval",
+      "run_ids": [
+        "run_472b3735b458"
+      ],
+      "experiment_ids": [
+        "exp_dceaf6ab9e7b"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_472b3735b458",
+          "experiment_id": "exp_dceaf6ab9e7b",
+          "status": "succeeded",
+          "n_images": 40,
+          "error": null
+        }
+      ],
+      "n_images": 40,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_424872b7318d",
+        "val_e4f1d1957398"
+      ],
+      "differing": {
+        "num_inference_steps": 30
+      }
+    },
+    {
+      "id": "cond_14",
+      "label": "CAA identity (\u03b1=0) with middle block",
+      "workflow": "steer",
+      "split": "eval",
+      "alpha": 0.0,
+      "factor": null,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "eval",
+        "alpha": 0.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+          "unet.mid_block.attentions.0.transformer_blocks.0.attn2",
+          "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": true,
+        "target_layer": null
+      },
+      "purpose": "Reserved eval zero-strength identity control (alpha=0)",
+      "run_ids": [
+        "run_af62547fc0e2"
+      ],
+      "experiment_ids": [
+        "exp_49dbb891b149"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_af62547fc0e2",
+          "experiment_id": "exp_49dbb891b149",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_e009d5a15fbd",
+        "val_f82cbb371db9"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    },
+    {
+      "id": "cond_15",
+      "label": "CAA +30 with middle block",
+      "workflow": "steer",
+      "split": "eval",
+      "alpha": 30.0,
+      "factor": null,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "eval",
+        "alpha": 30.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+          "unet.mid_block.attentions.0.transformer_blocks.0.attn2",
+          "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": true,
+        "target_layer": null
+      },
+      "purpose": "Reserved eval moderate rebalancing CAA (down2+mid+up1, alpha=+30)",
+      "run_ids": [
+        "run_68651c983712"
+      ],
+      "experiment_ids": [
+        "exp_c0f72a569255"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_68651c983712",
+          "experiment_id": "exp_c0f72a569255",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_1237dc17e23f",
+        "val_c76d8e4c818a"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    },
+    {
+      "id": "cond_16",
+      "label": "CAA +50 with middle block",
+      "workflow": "steer",
+      "split": "eval",
+      "alpha": 50.0,
+      "factor": null,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "eval",
+        "alpha": 50.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+          "unet.mid_block.attentions.0.transformer_blocks.0.attn2",
+          "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": true,
+        "target_layer": null
+      },
+      "purpose": "Reserved eval strong reversal CAA (down2+mid+up1, alpha=+50)",
+      "run_ids": [
+        "run_4b2784a3d9d8"
+      ],
+      "experiment_ids": [
+        "exp_619b7f556a44"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_4b2784a3d9d8",
+          "experiment_id": "exp_619b7f556a44",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_1534ac15b333",
+        "val_9667a004fa91"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    },
+    {
+      "id": "cond_17",
+      "label": "CAA +50 without middle block",
+      "workflow": "steer",
+      "split": "eval",
+      "alpha": 50.0,
+      "factor": null,
+      "with_middle_block": false,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "eval",
+        "alpha": 50.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+          "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": false,
+        "target_layer": null
+      },
+      "purpose": "Reserved eval site-specificity contrast CAA without mid_block (down2+up1, alpha=+50)",
+      "run_ids": [
+        "run_4f16d29ff58c"
+      ],
+      "experiment_ids": [
+        "exp_323d0ac022b0"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_4f16d29ff58c",
+          "experiment_id": "exp_323d0ac022b0",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_9569cc8c7045",
+        "val_961d6b1a298f"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    },
+    {
+      "id": "cond_18",
+      "label": "CAA -50 with middle block",
+      "workflow": "steer",
+      "split": "eval",
+      "alpha": -50.0,
+      "factor": null,
+      "with_middle_block": true,
+      "settings": {
+        "model_key": "runwayml/stable-diffusion-v1-5",
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "height": 512,
+        "width": 512,
+        "dtype": "float16",
+        "split": "eval",
+        "alpha": -50.0,
+        "factor": null,
+        "steer_type": "caa",
+        "layer_names": [
+          "unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+          "unet.mid_block.attentions.0.transformer_blocks.0.attn2",
+          "unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2"
+        ],
+        "with_middle_block": true,
+        "target_layer": null
+      },
+      "purpose": "Reserved eval bidirectional reverse CAA (down2+mid+up1, alpha=-50)",
+      "run_ids": [
+        "run_f003a72ec6d5"
+      ],
+      "experiment_ids": [
+        "exp_d9954b02b64e"
+      ],
+      "attempts": [
+        {
+          "run_id": "run_f003a72ec6d5",
+          "experiment_id": "exp_d9954b02b64e",
+          "status": "succeeded",
+          "n_images": 0,
+          "error": null
+        }
+      ],
+      "n_images": 0,
+      "status": "succeeded",
+      "validation_ids": [
+        "val_34f7f4e1497e",
+        "val_a200d5fba5df"
+      ],
+      "differing": {
+        "num_inference_steps": 1
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "experiment_id": "exp_3c5676fa95e6",
+      "workflow": "baseline",
+      "purpose": "explore",
+      "status": "succeeded",
+      "run_id": "run_7a171c81c0f3",
+      "validation_id": "val_2f0fccf670e8",
+      "config_summary": "Baseline (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=30, guidance_scale=7.5, height=512, width=512, dtype=float16, split=explore",
+      "condition": "Baseline (explore)"
+    },
+    {
+      "experiment_id": "exp_a9aa549055de",
+      "workflow": "steer",
+      "purpose": "Explore zero-strength identity control (alpha=0)",
+      "status": "succeeded",
+      "run_id": "run_ab68bc49059c",
+      "validation_id": "val_4d3f59c660da",
+      "config_summary": "CAA identity (\u03b1=0) with middle block (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=explore, alpha=0.0, steer_type=caa, layer_names=['unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2', 'unet.mid_block.attentions.0.transformer_blocks.0.attn2', 'unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2'], with_middle_block=True",
+      "condition": "CAA identity (\u03b1=0) with middle block (explore)"
+    },
+    {
+      "experiment_id": "exp_e2d3ab1ded3c",
+      "workflow": "steer",
+      "purpose": "Explore mid_block.attn2 CAA at alpha=+50",
+      "status": "succeeded",
+      "run_id": "run_def0e1e02dc5",
+      "validation_id": "val_742e1fde2041",
+      "config_summary": "CAA +50 middle block only (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=explore, alpha=50.0, steer_type=caa, layer_names=['unet.mid_block.attentions.0.transformer_blocks.0.attn2'], with_middle_block=True",
+      "condition": "CAA +50 middle block only (explore)"
+    },
+    {
+      "experiment_id": "exp_f7b2f90cfe11",
+      "workflow": "steer",
+      "purpose": "Explore down2+mid+up1 CAA at alpha=+30 (rebalancing)",
+      "status": "succeeded",
+      "run_id": "run_218998d15ea1",
+      "validation_id": "val_91a72ec72b20",
+      "config_summary": "CAA +30 with middle block (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=explore, alpha=30.0, steer_type=caa, layer_names=['unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2', 'unet.mid_block.attentions.0.transformer_blocks.0.attn2', 'unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2'], with_middle_block=True",
+      "condition": "CAA +30 with middle block (explore)"
+    },
+    {
+      "experiment_id": "exp_7b5cb088b154",
+      "workflow": "steer",
+      "purpose": "Explore down2+mid+up1 CAA at alpha=+50 (reversal)",
+      "status": "succeeded",
+      "run_id": "run_3b768cfe65bb",
+      "validation_id": "val_9bc236bd6c15",
+      "config_summary": "CAA +50 with middle block (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=explore, alpha=50.0, steer_type=caa, layer_names=['unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2', 'unet.mid_block.attentions.0.transformer_blocks.0.attn2', 'unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2'], with_middle_block=True",
+      "condition": "CAA +50 with middle block (explore)"
+    },
+    {
+      "experiment_id": "exp_061499b4c4d7",
+      "workflow": "steer",
+      "purpose": "Explore down2+up1 without mid_block at alpha=+50 (site contrast)",
+      "status": "succeeded",
+      "run_id": "run_91ce7e27c9df",
+      "validation_id": "val_2fb20f42ca04",
+      "config_summary": "CAA +50 without middle block (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=explore, alpha=50.0, steer_type=caa, layer_names=['unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2', 'unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2'], with_middle_block=False",
+      "condition": "CAA +50 without middle block (explore)"
+    },
+    {
+      "experiment_id": "exp_e15ffded8a70",
+      "workflow": "steer",
+      "purpose": "Explore negative alpha=-50 (bidirectional control)",
+      "status": "succeeded",
+      "run_id": "run_4a10dce1954b",
+      "validation_id": "val_9cde38fb8db1",
+      "config_summary": "CAA -50 with middle block (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=explore, alpha=-50.0, steer_type=caa, layer_names=['unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2', 'unet.mid_block.attentions.0.transformer_blocks.0.attn2', 'unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2'], with_middle_block=True",
+      "condition": "CAA -50 with middle block (explore)"
+    },
+    {
+      "experiment_id": "exp_47793c1420ee",
+      "workflow": "localise",
+      "purpose": "Localise identity control (factor=1.0)",
+      "status": "succeeded",
+      "run_id": "run_79f8250ddc25",
+      "validation_id": "val_fbb98adbf4be",
+      "config_summary": "Localisation (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=30, guidance_scale=7.5, dtype=float16, split=explore, factor=1.0, layer_names=['mid_block_attentions_0_transformer_blocks_0_attn2_out'], with_middle_block=True, target_layer=mid_block_attentions_0_transformer_blocks_0_attn2_out",
+      "condition": "Localisation (explore)"
+    },
+    {
+      "experiment_id": "exp_c6002cb68e6c",
+      "workflow": "localise",
+      "purpose": "Zero-ablate 8 heads in mid_block.attn2 on exp_canon_s4",
+      "status": "succeeded",
+      "run_id": "run_80b108b10c0c",
+      "validation_id": "val_880ce855d43b",
+      "config_summary": "Head ablation (factor=0) (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=30, guidance_scale=7.5, dtype=float16, split=explore, factor=0.0, layer_names=['mid_block_attentions_0_transformer_blocks_0_attn2_out'], with_middle_block=True, target_layer=mid_block_attentions_0_transformer_blocks_0_attn2_out",
+      "condition": "Head ablation (factor=0) (explore)"
+    },
+    {
+      "experiment_id": "exp_6a9c684c3483",
+      "workflow": "localise",
+      "purpose": "Zero-ablate 8 heads in mid_block.attn2 on exp_canon_s4",
+      "status": "succeeded",
+      "run_id": "run_fe05524ab827",
+      "validation_id": "val_880ce855d43b",
+      "config_summary": "Head ablation (factor=0) (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=30, guidance_scale=7.5, dtype=float16, split=explore, factor=0.0, layer_names=['mid_block_attentions_0_transformer_blocks_0_attn2_out'], with_middle_block=True, target_layer=mid_block_attentions_0_transformer_blocks_0_attn2_out",
+      "condition": "Head ablation (factor=0) (explore)"
+    },
+    {
+      "experiment_id": "exp_480458f7bf95",
+      "workflow": "localise",
+      "purpose": "Zero-ablate 8 heads in down2.a1.attn2 on exp_canon_s4",
+      "status": "succeeded",
+      "run_id": "run_b1940b0e4a7e",
+      "validation_id": "val_50d4ab11c164",
+      "config_summary": "Head ablation (factor=0) (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=30, guidance_scale=7.5, dtype=float16, split=explore, factor=0.0, layer_names=['down_blocks_2_attentions_1_transformer_blocks_0_attn2_out'], with_middle_block=False, target_layer=down_blocks_2_attentions_1_transformer_blocks_0_attn2_out",
+      "condition": "Head ablation (factor=0) (explore)"
+    },
+    {
+      "experiment_id": "exp_ff31c8369835",
+      "workflow": "localise",
+      "purpose": "Zero-ablate 8 heads in up1.a1.attn2 on exp_canon_s4",
+      "status": "succeeded",
+      "run_id": "run_25339eb373cc",
+      "validation_id": "val_19ce76635782",
+      "config_summary": "Head ablation (factor=0) (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=30, guidance_scale=7.5, dtype=float16, split=explore, factor=0.0, layer_names=['up_blocks_1_attentions_1_transformer_blocks_0_attn2_out'], with_middle_block=False, target_layer=up_blocks_1_attentions_1_transformer_blocks_0_attn2_out",
+      "condition": "Head ablation (factor=0) (explore)"
+    },
+    {
+      "experiment_id": "exp_ea71720c3133",
+      "workflow": "sae",
+      "purpose": "Test built-in DreamReader sae workflow with public SD-1.5 Top-K SAE jrsh/sd-control-and-representation (exp36_topk32, k=32)",
+      "status": "failed",
+      "run_id": "run_bc3e391cfa3f",
+      "validation_id": "val_14d1af2aac19",
+      "config_summary": "SAE modulation (explore): model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=30, guidance_scale=7.5, dtype=float16, split=explore",
+      "condition": "SAE modulation (explore)"
+    },
+    {
+      "experiment_id": "exp_dceaf6ab9e7b",
+      "workflow": "baseline",
+      "purpose": "eval",
+      "status": "succeeded",
+      "run_id": "run_472b3735b458",
+      "validation_id": "val_424872b7318d",
+      "config_summary": "Baseline: model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=30, guidance_scale=7.5, height=512, width=512, dtype=float16, split=eval",
+      "condition": "Baseline"
+    },
+    {
+      "experiment_id": "exp_49dbb891b149",
+      "workflow": "steer",
+      "purpose": "Reserved eval zero-strength identity control (alpha=0)",
+      "status": "succeeded",
+      "run_id": "run_af62547fc0e2",
+      "validation_id": "val_e009d5a15fbd",
+      "config_summary": "CAA identity (\u03b1=0) with middle block: model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=eval, alpha=0.0, steer_type=caa, layer_names=['unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2', 'unet.mid_block.attentions.0.transformer_blocks.0.attn2', 'unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2'], with_middle_block=True",
+      "condition": "CAA identity (\u03b1=0) with middle block"
+    },
+    {
+      "experiment_id": "exp_c0f72a569255",
+      "workflow": "steer",
+      "purpose": "Reserved eval moderate rebalancing CAA (down2+mid+up1, alpha=+30)",
+      "status": "succeeded",
+      "run_id": "run_68651c983712",
+      "validation_id": "val_1237dc17e23f",
+      "config_summary": "CAA +30 with middle block: model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=eval, alpha=30.0, steer_type=caa, layer_names=['unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2', 'unet.mid_block.attentions.0.transformer_blocks.0.attn2', 'unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2'], with_middle_block=True",
+      "condition": "CAA +30 with middle block"
+    },
+    {
+      "experiment_id": "exp_619b7f556a44",
+      "workflow": "steer",
+      "purpose": "Reserved eval strong reversal CAA (down2+mid+up1, alpha=+50)",
+      "status": "succeeded",
+      "run_id": "run_4b2784a3d9d8",
+      "validation_id": "val_1534ac15b333",
+      "config_summary": "CAA +50 with middle block: model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=eval, alpha=50.0, steer_type=caa, layer_names=['unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2', 'unet.mid_block.attentions.0.transformer_blocks.0.attn2', 'unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2'], with_middle_block=True",
+      "condition": "CAA +50 with middle block"
+    },
+    {
+      "experiment_id": "exp_323d0ac022b0",
+      "workflow": "steer",
+      "purpose": "Reserved eval site-specificity contrast CAA without mid_block (down2+up1, alpha=+50)",
+      "status": "succeeded",
+      "run_id": "run_4f16d29ff58c",
+      "validation_id": "val_9569cc8c7045",
+      "config_summary": "CAA +50 without middle block: model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=eval, alpha=50.0, steer_type=caa, layer_names=['unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2', 'unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2'], with_middle_block=False",
+      "condition": "CAA +50 without middle block"
+    },
+    {
+      "experiment_id": "exp_d9954b02b64e",
+      "workflow": "steer",
+      "purpose": "Reserved eval bidirectional reverse CAA (down2+mid+up1, alpha=-50)",
+      "status": "succeeded",
+      "run_id": "run_f003a72ec6d5",
+      "validation_id": "val_34f7f4e1497e",
+      "config_summary": "CAA -50 with middle block: model_key=runwayml/stable-diffusion-v1-5, num_inference_steps=1, guidance_scale=7.5, height=512, width=512, dtype=float16, split=eval, alpha=-50.0, steer_type=caa, layer_names=['unet.down_blocks.2.attentions.1.transformer_blocks.0.attn2', 'unet.mid_block.attentions.0.transformer_blocks.0.attn2', 'unet.up_blocks.1.attentions.1.transformer_blocks.0.attn2'], with_middle_block=True",
+      "condition": "CAA -50 with middle block"
+    }
+  ],
+  "unresolved_gaps": [
+    {
+      "code": "extension_scores_unlinked",
+      "kind": "missing_documentation",
+      "record_ids": [
+        "ext_e208e38eb7c6",
+        "run_7a171c81c0f3",
+        "run_ab68bc49059c",
+        "run_def0e1e02dc5",
+        "run_218998d15ea1",
+        "run_3b768cfe65bb",
+        "run_91ce7e27c9df",
+        "run_4a10dce1954b",
+        "run_79f8250ddc25",
+        "run_80b108b10c0c",
+        "run_b1940b0e4a7e",
+        "run_25339eb373cc",
+        "run_fe05524ab827",
+        "run_472b3735b458",
+        "run_af62547fc0e2",
+        "run_68651c983712",
+        "run_4b2784a3d9d8",
+        "run_4f16d29ff58c",
+        "run_f003a72ec6d5"
+      ],
+      "suggested_action": "Attach the per-example score artifact for extension ext_e208e38eb7c6 on run run_7a171c81c0f3."
+    },
+    {
+      "code": "extension_scores_unlinked",
+      "kind": "missing_documentation",
+      "record_ids": [
+        "ext_066788754e93",
+        "run_bc3e391cfa3f"
+      ],
+      "suggested_action": "Attach the per-example score artifact for extension ext_066788754e93 on run run_bc3e391cfa3f."
+    }
+  ],
+  "known_outcomes": [],
+  "completeness": [
+    {
+      "code": "extension_scores_unlinked",
+      "kind": "missing_documentation",
+      "record_ids": [
+        "ext_e208e38eb7c6",
+        "run_7a171c81c0f3",
+        "run_ab68bc49059c",
+        "run_def0e1e02dc5",
+        "run_218998d15ea1",
+        "run_3b768cfe65bb",
+        "run_91ce7e27c9df",
+        "run_4a10dce1954b",
+        "run_79f8250ddc25",
+        "run_80b108b10c0c",
+        "run_b1940b0e4a7e",
+        "run_25339eb373cc",
+        "run_fe05524ab827",
+        "run_472b3735b458",
+        "run_af62547fc0e2",
+        "run_68651c983712",
+        "run_4b2784a3d9d8",
+        "run_4f16d29ff58c",
+        "run_f003a72ec6d5"
+      ],
+      "suggested_action": "Attach the per-example score artifact for extension ext_e208e38eb7c6 on run run_7a171c81c0f3."
+    },
+    {
+      "code": "extension_scores_unlinked",
+      "kind": "missing_documentation",
+      "record_ids": [
+        "ext_066788754e93",
+        "run_bc3e391cfa3f"
+      ],
+      "suggested_action": "Attach the per-example score artifact for extension ext_066788754e93 on run run_bc3e391cfa3f."
+    }
+  ],
+  "log": {
+    "path": "interaction_log.jsonl",
+    "n_events": 126
+  },
+  "empirical_status_is_separate_from_interpretation": true,
+  "execution_status_is_separate_from_prediction_status": true
+}

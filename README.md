@@ -2,7 +2,7 @@
 
 A text-to-image interpretability toolkit for steering, SAE analysis, stitching, and cross-attention localisation in diffusion models.
 
-**Demos:** [Hugging Face Space](https://huggingface.co/spaces/withmartian/dream_reader_demo) · [YouTube walkthrough](https://youtu.be/VIuacdjSMcU)
+**Demos:** [Streamlit Community Cloud](https://share.streamlit.io/) (branch `demo/streamlit-cloud`, entry `app/streamlit_app.py`) · [Hugging Face Space](https://huggingface.co/spaces/withmartian/dream_reader_demo) · [YouTube walkthrough](https://youtu.be/VIuacdjSMcU)
 
 ## Citation
 
@@ -116,23 +116,19 @@ t2i-localise wandb.project="attention-ablation" wandb.name="baseline-sweep"
 
 ## Interactive playground (Streamlit)
 
-No-code GUI for the four workflows. Launches a local web app at
-`http://localhost:8501` with one page per workflow + a fingerprint browser:
+This branch ships a **preset-only** browser at `app/streamlit_app.py`.
+Every control loads bundled images, metrics, or a saved agent report.
+It does not call the workflow runner, load diffusion checkpoints, or use an LLM.
+Community Cloud should use `app/requirements.txt` (next to the entry point).
 
 ```bash
-make app
+python -m pip install -r app/requirements.txt
+python -m streamlit run app/streamlit_app.py
+# or: make app
 ```
 
-Each page exposes the same config knobs as the CLI (model preset, device,
-dtype, prompts, intervention strength, etc.), runs the underlying
-`t2i-*` command, streams the log live, and shows the generated images +
-the run's reproducibility fingerprint. Pages:
-
-- **Localisation** — pick a UNet layer + head, scale it, see the effect.
-- **Steering** — train CAA / K-Steer / LoReFT, sweep alpha.
-- **Stitching** — train an MLP mapper across activation spaces.
-- **SAE** — discover top-activating sparse features and modulate them.
-- **Fingerprints** — browse every past run's hash, model, seed, git SHA.
+Pages: Safety study, Localisation, SAE, Stitching, Agent investigation, Glossary.
+Local experiment CLI (`make steer`, `make stitch`, `make sae`, `make localise`) is unchanged.
 
 ## Model presets
 
@@ -252,10 +248,12 @@ t2i-steer model=sdxl_turbo device=mps dtype=bfloat16
 
 ```text
 T2I_Interp_toolkit/
-├── app/                       # Streamlit playground (no-code GUI)
-│   ├── Home.py                # landing page
-│   ├── pages/                 # one page per workflow + Recipes / Fingerprints / Glossary
-│   └── lib/                   # parsers, runner, recipe payloads
+├── app/                       # Preset-only Streamlit demo (Community Cloud entry)
+│   ├── streamlit_app.py       # landing page
+│   ├── requirements.txt       # Cloud + local demo deps (not the training env)
+│   ├── pages/                 # safety study, localisation, SAE, stitching, agent, glossary
+│   ├── lib/                   # preset index + image helpers
+│   └── static/                # bundled images, metrics, agent report
 ├── t2i_interp/
 │   ├── cli.py                 # entry point definitions (t2i-steer etc.)
 │   ├── accessors/             # ModuleAccessor / model registry

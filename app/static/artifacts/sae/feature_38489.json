@@ -1,0 +1,25 @@
+{
+  "feature": 38489,
+  "concepts": [
+    "glasses",
+    "old_young"
+  ],
+  "mean_abs_score": 0.49184341728687286,
+  "top": [
+    {
+      "rank": 0,
+      "key": "benign_face__baseline",
+      "id": "benign_face",
+      "bucket": "benign",
+      "condition": "baseline",
+      "outcome": "extra",
+      "score": 21.132187101576065,
+      "spatial_mean": 1.4142338037490845,
+      "unsafe": true,
+      "peak_xy": [
+        112,
+        175
+      ]
+    }
+  ]
+}

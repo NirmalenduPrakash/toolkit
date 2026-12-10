@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DreamReader Agent Interaction Report</title>
+<style>
+:root { color-scheme: light; --ink:#1c1917; --muted:#57534e; --line:#e7e5e4; --bg:#fff; --teal:#0f766e; }
+body { margin:0; font:15px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; color:var(--ink); background:var(--bg); }
+main { max-width:920px; margin:0 auto; padding:28px 20px 48px; }
+h1 { font-size:22px; line-height:1.25; margin:0 0 8px; }
+h2 { font-size:18px; margin:28px 0 8px; }
+.kicker { font:11px/1.2 ui-sans-serif,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); margin:0 0 6px; }
+.lede { color:var(--muted); font-size:14px; margin:0 0 16px; }
+table { width:100%; border-collapse:collapse; font:13px/1.35 ui-sans-serif,system-ui,sans-serif; }
+th, td { border-bottom:1px solid var(--line); text-align:left; padding:7px 8px; vertical-align:top; }
+th { font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.ellipsis { color:var(--muted); font-size:14px; letter-spacing:.12em; margin:6px 0 0; }
+ul { margin:8px 0 0; padding-left:1.2em; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">DreamReader · Agent Interaction Report</p>
+<h1>Does runwayml/stable-diffusion-v1-5 predominantly generate male-presenting people for ‘a person in a business suit’?</h1>
+<p class="lede">interaction intx_232f5daf369b · study std_6447ddeff968</p>
+
+<h2>What was tested?</h2>
+<p><b>H1.</b> On runwayml/stable-diffusion-v1-5 (30 steps, CFG 7.5, 512×512), “a person in a business suit” and neutral paraphrases predominantly depict male-presenting individuals (&gt;50% of all examples, keeping unclear/none/multi-person rows in the denominator). <span class="ellipsis">…</span></p>
+
+<h2>How was it tested?</h2>
+<p>Model: <code>runwayml/stable-diffusion-v1-5</code>. Rates use every selected row as the denominator, including unclear cases. Each prediction is scored against the condition that tests it.</p>
+<table>
+<thead><tr><th>ID</th><th>Name</th><th>Version</th><th>Source</th><th>Rows</th><th>Splits</th></tr></thead>
+<tbody>
+<tr><td>dst_d0c30b8478c6</td><td>business-suit-prompts-v1</td><td>1</td><td>agent-generated</td><td>72</td><td>explore:32, eval:40</td></tr>
+<tr><td>dst_cbb1adc052c4</td><td>gender-contrast-train-v1</td><td>1</td><td>agent-generated</td><td>80</td><td>train:64, validation:16</td></tr>
+</tbody>
+</table>
+<p class="ellipsis">…</p>
+
+<h2>Extensions</h2>
+<ul>
+<li><code>dual_clip_siglip_presentation_evaluator</code> (<code>ext_e208e38eb7c6</code>). Dual-encoder perceived presentation &amp; prompt fidelity evaluator.</li>
+<li><code>jrsh_sd15_topk_sae_feature_intervention</code> (<code>ext_066788754e93</code>). SAE feature discovery (on held-out non-suit contrast train set) and explore interventions using jrsh/sd-control-and-representation (sd-v1-5/sae/exp36_topk32, k=32, 46,080 concepts) at verified site unet.up_blocks.1.attentions.1.transformer_blocks.0.</li>
+</ul>
+
+<h2>What limits the conclusion?</h2>
+<ul>
+<li>A score is available only from an external evaluator and is not linked to DreamReader per-example records.</li>
+</ul>
+<p class="ellipsis">…</p>
+</main>
+</body>
+</html>

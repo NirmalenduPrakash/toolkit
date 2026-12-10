@@ -1,0 +1,5 @@
+# Community Cloud reads this file next to app/streamlit_app.py
+# before the repository-root toolkit environment.
+# Pinned to the versions used in local verification (Python 3.10).
+streamlit==1.57.0
+pillow==12.2.0
