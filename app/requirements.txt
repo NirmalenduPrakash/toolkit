@@ -1,5 +1,6 @@
 # Community Cloud reads this file next to app/streamlit_app.py
 # before the repository-root toolkit environment.
-# Pinned to the versions used in local verification (Python 3.10).
-streamlit==1.57.0
+# 1.65 is the last 3.10-compatible Streamlit that serves /media/ on Cloud
+# after Starlette 1.8 (1.57–1.61 return HTTP 500 for images).
+streamlit==1.65.0
 pillow==12.2.0

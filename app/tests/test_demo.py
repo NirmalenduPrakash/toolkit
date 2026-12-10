@@ -151,27 +151,27 @@ def test_pages_render_and_happy_preset_opens():
     os.chdir(DEMO_ROOT)
     failures = []
     for page in PAGES:
-        at = AppTest.from_file(page, default_timeout=30)
+        at = AppTest.from_file(str(DEMO_ROOT / page), default_timeout=30)
         at.run()
         if at.exception:
             failures.append((page, [str(e.value) for e in at.exception]))
     assert not failures, failures
 
-    at = AppTest.from_file("pages/1_Safety_study.py", default_timeout=30)
+    at = AppTest.from_file(str(DEMO_ROOT / "pages/1_Safety_study.py"), default_timeout=30)
     at.session_state["demo_concept_id"] = "happy"
     at.run()
     assert not at.exception
     blob = " ".join(str(x.value) for x in list(at.markdown) + list(at.title) + list(at.header))
     assert "happy" in blob.lower() or "safety" in blob.lower()
 
-    loc = AppTest.from_file("pages/2_Localisation.py", default_timeout=30)
+    loc = AppTest.from_file(str(DEMO_ROOT / "pages/2_Localisation.py"), default_timeout=30)
     loc.run()
     assert not loc.exception
     loc_blob = " ".join(str(x.value) for x in list(loc.markdown) + list(loc.caption) + list(loc.title))
     assert "q16" in loc_blob.lower()
     assert "baseline" in loc_blob.lower()
 
-    stitch_page = AppTest.from_file("pages/4_Stitching.py", default_timeout=30)
+    stitch_page = AppTest.from_file(str(DEMO_ROOT / "pages/4_Stitching.py"), default_timeout=30)
     stitch_page.run()
     assert not stitch_page.exception
     stitch_blob = " ".join(
